@@ -12,13 +12,12 @@
 body {
     font-family: Arial, sans-serif;
 
-    /* BACKGROUND IMAGE OPTION */
     background-image:
         linear-gradient(
-            rgba(244, 246, 251, 0.82),
-            rgba(244, 246, 251, 0.82)
+            rgba(244, 246, 251, 0.35),
+            rgba(244, 246, 251, 0.35)
         ),
-        url("newphoto2.jpg");
+        url("lastimg.jpg");
 
     background-size: cover;
     background-position: center;
