@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Document Organizer</title>
+    <link rel="stylesheet" href="new.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">📁</span>
+            <div>
+                <h1>Student Vault</h1>
+                <p>Your personal document organizer</p>
+            </div>
+        </div>
+        <span class="secure-label">My Digital Organizer</span>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard -->
+        <section class="welcome-section">
+            <div>
+                <h2>Welcome to Your Student Vault!</h2>
+                <p>Organize your documents, certificates and important deadlines in one place.</p>
+            </div>
+            <button class="primary-btn" id="addDocumentShortcut">
+                + Add Document
+            </button>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>📄</span>
+                <h3 id="totalDocuments">0</h3>
+                <p>Total Documents</p>
+            </div>
+
+            <div class="stat-card">
+                <span>🏆</span>
+                <h3 id="totalCertificates">0</h3>
+                <p>Certificates</p>
+            </div>
+
+            <div class="stat-card">
+                <span>⭐</span>
+                <h3 id="totalFavorites">0</h3>
+                <p>Favorites</p>
+            </div>
+
+            <div class="stat-card">
+                <span>⏰</span>
+                <h3 id="upcomingDeadlines">0</h3>
+                <p>Upcoming Deadlines</p>
+            </div>
+        </section>
+
+        <!-- Add Document Form -->
+        <section class="section-card" id="documentFormSection">
+            <div class="section-heading">
+                <div>
+                    <h2 id="formHeading">Add New Document</h2>
+                    <p>Enter your document details below.</p>
+                </div>
+            </div>
+
+            <form id="documentForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="documentName">Document Name *</label>
+                        <input
+                            type="text"
+                            id="documentName"
+                            placeholder="e.g. 10th Marksheet"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Identity">Identity</option>
+                            <option value="Certificate">Certificate</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Scholarship">Scholarship</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deadline">Expiry / Deadline (Optional)</label>
+                        <input type="date" id="deadline">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="documentFile">Upload PDF or Image *</label>
+                        <input
+                            type="file"
+                            id="documentFile"
+                            accept=".pdf,.jpg,.jpeg,.png,.webp"
+                        >
+                        <small id="fileHelp">PDF, JPG, PNG or WEBP. Maximum 10 MB.</small>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        rows="3"
+                        placeholder="Enter a short description..."
+                    ></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="primary-btn" id="saveBtn">
+                        Save Document
+                    </button>
+                    <button type="button" class="secondary-btn" id="cancelEditBtn" hidden>
+                        Cancel Edit
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Document Library -->
+        <section class="section-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Documents</h2>
+                    <p>Search and manage your saved documents.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="🔍 Search documents..."
+                >
+
+                <select id="filterCategory">
+                    <option value="All">All Categories</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Identity">Identity</option>
+                    <option value="Certificate">Certificate</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Scholarship">Scholarship</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="sortDocuments">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="name">Name A-Z</option>
+                    <option value="deadline">Nearest Deadline</option>
+                </select>
+
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-view="all">All Documents</button>
+                <button class="filter-btn" data-view="favorites">Favorites ⭐</button>
+                <button class="filter-btn" data-view="expiring">Upcoming Deadlines</button>
+            </div>
+
+            <div id="documentList" class="document-grid">
+                <p class="empty-message">Loading documents...</p>
+            </div>
+
+        </section>
+
+        <!-- Deadline Section -->
+        <section class="section-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Upcoming Deadlines</h2>
+                    <p>Keep track of important expiry dates and deadlines.</p>
+                </div>
+            </div>
+
+            <div id="deadlineList" class="deadline-list">
+                <p class="empty-message">No upcoming deadlines.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Student Vault © 2026 | Built with HTML, CSS & JavaScript</p>
+        </footer>
+
+    </main>
+
+    <script src="dev.js"></script>
+</body>
+</html>
